@@ -1,178 +1,64 @@
 # Local Passport Website Authentication
 
-Dự án này minh họa việc triển khai website xác thực người dùng hoàn chỉnh sử dụng Passport.js với Local Strategy, bao gồm giao diện web đăng ký, đăng nhập và quản lý session.
+Dự án website xác thực người dùng sử dụng Passport.js với Local Strategy, EJS template engine và MongoDB.
 
-## Mô tả dự án
-
-Local Passport Website là một ứng dụng web đầy đủ với giao diện người dùng, sử dụng Passport.js Local Strategy để xác thực, EJS template engine để render giao diện, và MongoDB để lưu trữ dữ liệu người dùng.
-
-## Giao diện và Tính năng
+## Giao diện Demo
 
 ### 1. Giao diện đăng ký
 ![Giao diện form đăng ký người dùng](image.png)
 
-**Mô tả**: 
-- **Trang**: `/register`
-- **Form fields**: Username, Password, Confirm Password
-- **Validation**: Client-side và server-side validation
-- **Design**: Responsive form với Bootstrap/CSS styling
-- **Chức năng**: Cho phép người dùng tạo tài khoản mới
+**Mô tả**: Form đăng ký với username và password
 
-### 2. Dữ liệu user được lưu vào MongoDB
+### 2. Dữ liệu user trong MongoDB
 ![MongoDB Compass hiển thị user đã đăng ký](image-1.png)
 
-**Mô tả**: 
-- **Database**: MongoDB collection `users`
-- **User data**: Username và password đã được hash
-- **Security**: Password được mã hóa bằng bcrypt
-- **Validation**: Đảm bảo username unique
-- **Chức năng**: Lưu trữ an toàn thông tin người dùng
+**Mô tả**: User được lưu vào MongoDB với password đã hash
 
 ### 3. Giao diện đăng nhập
 ![Giao diện form đăng nhập](image-2.png)
 
-**Mô tả**:
-- **Trang**: `/login`
-- **Form fields**: Username, Password
-- **Features**: Remember me option, forgot password link
-- **Design**: Clean và user-friendly interface
-- **Chức năng**: Xác thực người dùng với Passport.js
+**Mô tả**: Form đăng nhập đơn giản với username và password
 
-### 4. Dashboard sau khi đăng nhập thành công
-![Giao diện dashboard với thông tin user và nút logout](image-3.png)
+### 4. Trang profile sau đăng nhập
+![Trang profile với thông tin user và nút logout](image-3.png)
 
-**Mô tả**:
-- **Trang**: `/dashboard` hoặc `/profile`
-- **Content**: Thông báo chào mừng với tên user
-- **Features**: 
-  - Hiển thị thông tin người dùng đã đăng nhập
-  - Nút Logout để đăng xuất
-  - Protected route (chỉ user đã đăng nhập mới truy cập được)
-- **Session**: Duy trì trạng thái đăng nhập qua session cookie
-
-## Cấu trúc Routes
-
-### Authentication Routes
-```javascript
-// GET /register - Hiển thị form đăng ký
-// POST /register - Xử lý đăng ký user mới
-
-// GET /login - Hiển thị form đăng nhập  
-// POST /login - Xử lý đăng nhập
-
-// GET/POST /logout - Đăng xuất và hủy session
-```
-
-### Protected Routes
-```javascript
-// GET / hoặc /dashboard - Trang chính sau đăng nhập
-// GET /profile - Trang thông tin cá nhân
-// Tất cả routes này yêu cầu authentication
-```
+**Mô tả**: Trang hiển thị thông tin user đã đăng nhập và có nút logout
 
 ## Công nghệ sử dụng
 
 - **Node.js**: Runtime JavaScript
 - **Express.js**: Web framework
 - **Passport.js**: Authentication middleware
-- **passport-local**: Local authentication strategy
-- **EJS**: Template engine cho giao diện
-- **MongoDB**: NoSQL database
-- **Mongoose**: MongoDB object modeling
-- **bcrypt**: Hash password
+- **EJS**: Template engine
+- **MongoDB**: Database với Mongoose
 - **express-session**: Session management
-- **connect-mongo**: Lưu session trong MongoDB
-- **Bootstrap/CSS**: Frontend styling
 
-## Cài đặt và Chạy
-
-```bash
-# Clone project
-git clone https://github.com/trantuansang2411/local_passport_website.git
-cd local_passport_website
-
-# Cài đặt dependencies
-npm install
-
-# Cấu hình MongoDB connection (trong config hoặc .env)
-MONGODB_URI=mongodb://localhost:27017/passport_local_website
-
-# Chạy ứng dụng
-npm start
-# hoặc
-node app.js
-
-# Truy cập website
-http://localhost:3000
-```
-
-## Cấu trúc Project
+## Cấu trúc Project thực tế
 
 ```
 local_passport_website/
-├── app.js                 # File chính của ứng dụng
-├── package.json           # Dependencies và scripts
-├── README.md             # Tài liệu dự án
+├── app.js                 # File chính
+├── package.json           # Dependencies
 ├── config/
-│   └── passport.js       # Cấu hình Passport strategies
+│   └── passport.js       # Cấu hình Passport
 ├── models/
-│   └── User.js          # Mongoose User model
+│   └── User.js          # User model
 ├── routes/
-│   ├── auth.js          # Authentication routes
-│   └── index.js         # Main routes
-├── views/
-│   ├── layout.ejs       # Layout template
-│   ├── register.ejs     # Form đăng ký
-│   ├── login.ejs        # Form đăng nhập
-│   ├── dashboard.ejs    # Trang sau đăng nhập
-│   └── error.ejs        # Trang lỗi
-├── public/
-│   ├── css/            # CSS stylesheets
-│   ├── js/             # Client-side JavaScript
-│   └── images/         # Images và assets
-└── middleware/
-    └── auth.js         # Authentication middleware
+│   └── auth.js          # Authentication routes
+└── views/
+    ├── register.ejs     # Form đăng ký
+    ├── login.ejs        # Form đăng nhập
+    └── profile.ejs      # Trang profile
 ```
 
-## Luồng hoạt động Website
+## Cách chạy
 
-### Đăng ký User:
-1. User truy cập `/register`
-2. Điền form đăng ký (username, password)
-3. Server validate dữ liệu
-4. Hash password với bcrypt
-5. Lưu user vào MongoDB
-6. Redirect đến trang đăng nhập
+```bash
+npm install
+node app.js
+```
 
-### Đăng nhập:
-1. User truy cập `/login`
-2. Điền thông tin đăng nhập
-3. Passport.js xác thực với Local Strategy
-4. Tạo session và set cookie
-5. Redirect đến dashboard/home page
-
-### Truy cập Protected Routes:
-1. Middleware kiểm tra authentication
-2. Nếu chưa đăng nhập → redirect `/login`
-3. Nếu đã đăng nhập → cho phép truy cập
-
-### Đăng xuất:
-1. User click nút Logout
-2. Server hủy session
-3. Xóa authentication cookie
-4. Redirect về trang chủ hoặc login
-
-## Features Bảo mật
-
-- ✅ Password hashing với bcrypt
-- ✅ Session-based authentication
-- ✅ CSRF protection
-- ✅ Input validation và sanitization
-- ✅ Secure session cookies (httpOnly, secure)
-- ✅ Protected routes middleware
-- ✅ Prevention of common attacks (XSS, injection)
-
-## Middleware Authentication
+Truy cập: http://localhost:3000
 
 ```javascript
 // Middleware kiểm tra đã đăng nhập
